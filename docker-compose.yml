@@ -1,0 +1,28 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloudflare-pages-dev
+    working_dir: /workspace
+    volumes:
+      # プロジェクトファイルをコンテナと共有
+      - .:/workspace
+      # node_modules をボリュームにキャッシュ（高速化）
+      - node_modules:/workspace/node_modules
+    ports:
+      # Wrangler の開発サーバー（Pages Functions）
+      #- "8788:8788"
+      # 静的ファイル用（必要に応じて）
+      - "3000:3000"
+      # vite の開発サーバー
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    # コンテナを起動したままにする
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+volumes:
+  node_modules:

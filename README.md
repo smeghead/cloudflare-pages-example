@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# Cloudflare Pages Functions 開発環境
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 構成
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+.
+├── docker-compose.yml      # Docker Compose 設定
+├── Dockerfile              # Node.js LTS + Git + Wrangler
+├── README.md               # この手順書
+└── workspace/              # ← ここで開発する（ホストと同期）
+    ├── index.html          # フロントエンド
+    └── functions/
+        └── api/
+            ├── posts.js        # GET /api/posts
+            └── posts/
+                └── [id].js     # GET /api/posts/:id
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## セットアップ & 起動手順
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. コンテナをビルド・起動
+
+```bash
+docker compose up -d --build
+```
+
+### 2. コンテナに入る
+
+```bash
+docker compose exec dev bash
+```
+
+### 3. Wrangler で開発サーバーを起動
+
+```bash
+# /workspace ディレクトリで実行
+wrangler pages dev . --port 8788
+```
+
+ブラウザで http://localhost:8788 を開くと動作確認できます。
+
+---
+
+## API エンドポイント
+
+| エンドポイント       | 説明             |
+|---------------------|-----------------|
+| `GET /api/posts`    | 記事一覧を返す   |
+| `GET /api/posts/1`  | ID=1 の記事を返す |
+
+---
+
+## Cloudflare へのデプロイ（任意）
+
+```bash
+# コンテナ内で Cloudflare にログイン
+wrangler login
+
+# デプロイ
+wrangler pages deploy .
+```
+
+---
+
+## コンテナの停止
+
+```bash
+docker compose down
 ```
