@@ -1,5 +1,7 @@
 # Cloudflare Pages Functions 開発環境
 
+https://www.youtube.com/watch?v=3zTJL3M57rE
+
 ## 構成
 
 ```
@@ -36,10 +38,10 @@ docker compose exec dev bash
 
 ```bash
 # /workspace ディレクトリで実行
-wrangler pages dev . --port 8788
+npm run dev
 ```
 
-ブラウザで http://localhost:8788 を開くと動作確認できます。
+ブラウザで http://localhost:5173 を開くと動作確認できます。
 
 ---
 
@@ -55,11 +57,11 @@ wrangler pages dev . --port 8788
 ## Cloudflare へのデプロイ（任意）
 
 ```bash
-# コンテナ内で Cloudflare にログイン
-wrangler login
-
-# デプロイ
-wrangler pages deploy .
+### # コンテナ内で Cloudflare にログイン
+### wrangler login
+### 
+### # デプロイ
+### wrangler pages deploy .
 ```
 
 ---
